@@ -1,0 +1,521 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ pom.xml (RECOMMENDED UPDATED VERSION)
+  ~
+  ~ Copyright (c) 2013 Martin Burkhard and Sonja Maier.
+  ~ CSCM Cooperation Systems Center Munich, Institute for Software Technology.
+  ~ Bundeswehr University Munich. All rights reserved.
+  ~
+  ~ This program is made available under the terms of the
+  ~ Eclipse Public License v1.0 which accompanies this distribution,
+  ~ and is available at <http://www.eclipse.org/legal/epl-v10.html>.
+  ~
+  ~ The accompanying materials are made available under the terms
+  ~ of Creative Commons Attribution-ShareAlike 3.0 Unported License.
+  ~ You should have received a copy of the license along with this
+  ~ work.  If not, see <http://creativecommons.org/licenses/by-sa/3.0/>.
+  ~
+  ~  Project: FishificationFX
+  ~   Author: Martin Burkhard
+  ~   Updated: 2025 (Dependency Modernization)
+  -->
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>de.unibw.inf2.fishification</groupId>
+    <artifactId>FishificationFX</artifactId>
+    <packaging>jar</packaging>
+    <version>0.2.0-SNAPSHOT</version>
+
+    <name>Fishification :: JavaFX</name>
+    <licenses>
+        <license>
+            <name>Eclipse Public License (EPL)</name>
+            <url>http://www.eclipse.org/legal/epl-v10.html</url>
+        </license>
+    </licenses>
+    <organization>
+        <name>Bundeswehr University Munich</name>
+        <url>http://www.unibw.de</url>
+    </organization>
+    <developers>
+        <developer>
+            <id>MB</id>
+            <name>Martin Burkhard</name>
+            <email>martin.burkhard@unibw.de</email>
+            <url>http://www.kooperationssysteme.de/personen/burkhard</url>
+            <organization>CSCM Cooperation Systems Center Munich</organization>
+            <organizationUrl>http://www.kooperationssysteme.de</organizationUrl>
+            <roles>
+                <role>developer</role>
+                <role>researcher</role>
+            </roles>
+        </developer>
+    </developers>
+    <contributors>
+        <contributor>
+            <name>Sonja Maier</name>
+            <email>sonja.maier@unibw.de</email>
+            <organization>Bundeswehr University Munich</organization>
+            <roles>
+                <role>developer</role>
+                <role>researcher</role>
+            </roles>
+        </contributor>
+        <contributor>
+            <name>Andrea Nutsi</name>
+            <email>andrea.nutsi@unibw.de</email>
+            <organization>CSCM Cooperation Systems Center Munich</organization>
+            <roles>
+                <role>researcher</role>
+            </roles>
+        </contributor>
+        <contributor>
+            <name>Peter Lachenmaier</name>
+            <email>peter.lachenmaier@unibw.de</email>
+            <organization>CSCM Cooperation Systems Center Munich</organization>
+            <roles>
+                <role>CommunityMashup architect</role>
+                <role>researcher</role>
+            </roles>
+        </contributor>
+    </contributors>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Java Version - Updated to LTS -->
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+
+        <!-- JavaFX - Now separate from JDK -->
+        <version.javafx>21.0.1</version.javafx>
+
+        <!-- CommunityMashup - Keep as is (custom dependency) -->
+        <version.communitymashup>0.0.1-SNAPSHOT</version.communitymashup>
+
+        <!-- EMF/Eclipse - Updated versions -->
+        <version.emfcommon>2.29.0</version.emfcommon>
+        <version.emfecore>2.35.0</version.emfecore>
+        <version.emfecorexmi>2.36.0</version.emfecorexmi>
+        <version.emfquery>1.13.0</version.emfquery>
+        <version.emfqueryocl>2.0.0</version.emfqueryocl>
+        <version.ocl>6.19.0</version.ocl>
+        <version.oclcommon>1.18.0</version.oclcommon>
+        <version.oclecore>6.19.0</version.oclecore>
+        <version.osgi>3.18.600</version.osgi>
+        <version.equinox.servletbridge.ext>1.2.800</version.equinox.servletbridge.ext>
+        <version.equinox.transforms.hook>1.2.800</version.equinox.transforms.hook>
+        <version.equinox.weaving.hook>1.2.800</version.equinox.weaving.hook>
+
+        <!-- Logging - CRITICAL SECURITY UPDATE -->
+        <version.slf4j>2.0.9</version.slf4j>
+        <version.logback>1.4.14</version.logback>
+        <version.log4j>2.22.0</version.log4j>
+
+        <!-- Testing -->
+        <version.junit>5.10.1</version.junit>
+        <version.easymock>5.2.0</version.easymock>
+
+        <!-- Dependency Injection -->
+        <version.guice>7.0.0</version.guice>
+
+        <!-- JAX-RS (Jersey) - Updated to 3.x -->
+        <version.jersey>3.1.5</version.jersey>
+
+        <!-- Server (Jetty) - Updated to 11.x (Jakarta EE 9) -->
+        <version.jetty>11.0.19</version.jetty>
+
+        <!-- JSON Processing (Jackson) - CRITICAL SECURITY UPDATE -->
+        <version.jackson>2.17.0</version.jackson>
+
+        <!-- Metrics -->
+        <version.metrics>4.2.23</version.metrics>
+
+        <!-- HTTP Client - SECURITY UPDATE -->
+        <version.httpclient>4.5.14</version.httpclient>
+
+        <!-- Utilities -->
+        <version.guava>33.0.0-jre</version.guava>
+        <version.commons-configuration>2.10.1</version.commons-configuration>
+        <version.jsr305>3.0.2</version.jsr305>
+
+        <!-- Excel Library -->
+        <version.poi>5.2.5</version.poi>
+
+        <!-- Jakarta EE (formerly javax) -->
+        <version.jakarta.servlet>6.0.0</version.jakarta.servlet>
+    </properties>
+
+    <dependencies>
+        <!-- JavaFX - Now explicit dependencies -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${version.javafx}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>${version.javafx}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>${version.javafx}</version>
+        </dependency>
+
+        <!-- CommunityMashup - Custom dependencies -->
+        <dependency>
+            <groupId>org.sociotech.communitymashup</groupId>
+            <artifactId>CommunityMashupCore</artifactId>
+            <version>${version.communitymashup}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.sociotech.communitymashup</groupId>
+            <artifactId>AndroidMashupFramework</artifactId>
+            <version>${version.communitymashup}</version>
+        </dependency>
+
+        <!-- EMF/Eclipse Dependencies -->
+        <dependency>
+            <groupId>org.eclipse.emf</groupId>
+            <artifactId>org.eclipse.emf.common</artifactId>
+            <version>${version.emfcommon}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.emf</groupId>
+            <artifactId>org.eclipse.emf.ecore</artifactId>
+            <version>${version.emfecore}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.emf</groupId>
+            <artifactId>org.eclipse.emf.ecore.xmi</artifactId>
+            <version>${version.emfecorexmi}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.emf</groupId>
+            <artifactId>org.eclipse.emf.query</artifactId>
+            <version>${version.emfquery}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.emf</groupId>
+            <artifactId>org.eclipse.emf.query.ocl</artifactId>
+            <version>${version.emfqueryocl}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.ocl</groupId>
+            <artifactId>org.eclipse.ocl</artifactId>
+            <version>${version.ocl}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.ocl</groupId>
+            <artifactId>org.eclipse.ocl.ecore</artifactId>
+            <version>${version.oclecore}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.platform</groupId>
+            <artifactId>org.eclipse.osgi</artifactId>
+            <version>${version.osgi}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.equinox</groupId>
+            <artifactId>org.eclipse.equinox.servletbridge.extensionbundle</artifactId>
+            <version>${version.equinox.servletbridge.ext}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.equinox</groupId>
+            <artifactId>org.eclipse.equinox.transforms.hook</artifactId>
+            <version>${version.equinox.transforms.hook}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.equinox</groupId>
+            <artifactId>org.eclipse.equinox.weaving.hook</artifactId>
+            <version>${version.equinox.weaving.hook}</version>
+        </dependency>
+
+        <!-- Configuration -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-configuration2</artifactId>
+            <version>${version.commons-configuration}</version>
+        </dependency>
+
+        <!-- Annotations -->
+        <dependency>
+            <groupId>com.google.code.findbugs</groupId>
+            <artifactId>jsr305</artifactId>
+            <version>${version.jsr305}</version>
+        </dependency>
+
+        <!-- Excel Library - Replaced JXL with Apache POI -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi</artifactId>
+            <version>${version.poi}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>${version.poi}</version>
+        </dependency>
+
+        <!-- Testing - Updated to JUnit 5 -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>${version.junit}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>${version.junit}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.easymock</groupId>
+            <artifactId>easymock</artifactId>
+            <version>${version.easymock}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Servlet API - Jakarta EE -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>${version.jakarta.servlet}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Dependency Injection (Guice) -->
+        <dependency>
+            <groupId>com.google.inject</groupId>
+            <artifactId>guice</artifactId>
+            <version>${version.guice}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.inject.extensions</groupId>
+            <artifactId>guice-servlet</artifactId>
+            <version>${version.guice}</version>
+        </dependency>
+
+        <!-- JAX-RS (Jersey 3.x) - Updated -->
+        <dependency>
+            <groupId>org.glassfish.jersey.core</groupId>
+            <artifactId>jersey-server</artifactId>
+            <version>${version.jersey}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jersey.containers</groupId>
+            <artifactId>jersey-container-servlet</artifactId>
+            <version>${version.jersey}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jersey.inject</groupId>
+            <artifactId>jersey-hk2</artifactId>
+            <version>${version.jersey}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jersey.media</groupId>
+            <artifactId>jersey-media-json-jackson</artifactId>
+            <version>${version.jersey}</version>
+        </dependency>
+
+        <!-- Jackson - CRITICAL SECURITY UPDATE -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+            <version>${version.jackson}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${version.jackson}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+            <version>${version.jackson}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.jakarta.rs</groupId>
+            <artifactId>jackson-jakarta-rs-json-provider</artifactId>
+            <version>${version.jackson}</version>
+        </dependency>
+
+        <!-- Jetty Server - Updated -->
+        <dependency>
+            <groupId>org.eclipse.jetty</groupId>
+            <artifactId>jetty-server</artifactId>
+            <version>${version.jetty}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.jetty</groupId>
+            <artifactId>jetty-servlet</artifactId>
+            <version>${version.jetty}</version>
+        </dependency>
+
+        <!-- Guava - Updated -->
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>${version.guava}</version>
+        </dependency>
+
+        <!-- Metrics -->
+        <dependency>
+            <groupId>io.dropwizard.metrics</groupId>
+            <artifactId>metrics-core</artifactId>
+            <version>${version.metrics}</version>
+        </dependency>
+
+        <!-- HTTP Client - SECURITY UPDATE -->
+        <dependency>
+            <groupId>org.apache.httpcomponents</groupId>
+            <artifactId>httpclient</artifactId>
+            <version>${version.httpclient}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- Logging - CRITICAL SECURITY UPDATE (Log4j) -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>${version.log4j}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>${version.log4j}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-1.2-api</artifactId>
+            <version>${version.log4j}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-jcl</artifactId>
+            <version>${version.log4j}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-slf4j2-impl</artifactId>
+            <version>${version.log4j}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <sourceDirectory>src</sourceDirectory>
+        <resources>
+            <resource>
+                <directory>resources</directory>
+                <excludes>
+                    <exclude>**/*.java</exclude>
+                    <exclude>**/*.class</exclude>
+                </excludes>
+            </resource>
+        </resources>
+        <plugins>
+            <!-- Compiler Plugin - Updated -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.12.1</version>
+                <configuration>
+                    <encoding>UTF-8</encoding>
+                    <source>17</source>
+                    <target>17</target>
+                    <release>17</release>
+                </configuration>
+            </plugin>
+
+            <!-- JavaFX Maven Plugin - Updated -->
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>de.unibw.inf2.fishification.Launch</mainClass>
+                </configuration>
+            </plugin>
+
+            <!-- SpotBugs (replaces FindBugs) -->
+            <plugin>
+                <groupId>com.github.spotbugs</groupId>
+                <artifactId>spotbugs-maven-plugin</artifactId>
+                <version>4.8.3.0</version>
+                <configuration>
+                    <xmlOutput>true</xmlOutput>
+                    <xmlOutputDirectory>target/spotbugs</xmlOutputDirectory>
+                </configuration>
+            </plugin>
+
+            <!-- PMD Plugin - Updated -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-pmd-plugin</artifactId>
+                <version>3.21.2</version>
+                <configuration>
+                    <sourceEncoding>utf-8</sourceEncoding>
+                    <outputDirectory>target/pmd</outputDirectory>
+                </configuration>
+            </plugin>
+
+            <!-- SonarQube Scanner -->
+            <plugin>
+                <groupId>org.sonarsource.scanner.maven</groupId>
+                <artifactId>sonar-maven-plugin</artifactId>
+                <version>3.11.0.3922</version>
+            </plugin>
+
+            <!-- OWASP Dependency Check for Security Vulnerabilities -->
+            <plugin>
+                <groupId>org.owasp</groupId>
+                <artifactId>dependency-check-maven</artifactId>
+                <version>9.0.9</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Surefire for JUnit 5 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+            </plugin>
+
+        </plugins>
+    </build>
+
+    <repositories>
+        <repository>
+            <id>teamfoundation.archiva.cscm</id>
+            <name>CSCM Release Repository</name>
+            <url>http://teamfoundation.cscm.informatik.unibw-muenchen.de:7080/archiva/repository/cscm/</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+        <repository>
+            <id>teamfoundation.archiva.snapshots</id>
+            <name>CSCM Snapshot Repository</name>
+            <url>http://teamfoundation.cscm.informatik.unibw-muenchen.de:7080/archiva/repository/snapshots/</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+</project>
